@@ -1,0 +1,1 @@
+select * FROM walmart.brownse.customers where  customer_id = 1

@@ -1,0 +1,16 @@
+walmart_project:
+  target: dev
+  outputs:
+    dev:
+      type: databricks
+      host: https://dbc-fa8bc1c6-63b6.cloud.databricks.com
+      http_path: /sql/1.0/warehouses/d04afe701198730d
+      token: dapi6ff4b6941954e9ffa5718d0e6921ed1b
+      catalog: walmart
+      schema: bronze
+      threads: 1
+
+
+
+#313cf7936490505fa22d0bf6bc507e56b48bff272cc2588f60d734a0e9b3034a
+      

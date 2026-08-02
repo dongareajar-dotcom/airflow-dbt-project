@@ -1,0 +1,8 @@
+airflow-env/
+logs/
+.env
+walmart_project/target/
+walmart_project/logs/
+walmart_project/dbt_packages/
+__pycache__/
+*.pyc

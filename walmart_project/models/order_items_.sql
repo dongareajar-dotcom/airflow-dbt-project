@@ -1,0 +1,17 @@
+{{ config(
+    materialized='incremental',
+    unique_key='order_item_id'
+) }}
+
+SELECT *,
+       current_timestamp() AS updated_at
+FROM {{ source('walmart_databricks', 'order_items') }}
+WHERE is_active = 'Y'
+
+{% if is_incremental() %}
+AND updated_timestamp >
+(
+    SELECT COALESCE(MAX(updated_at), TIMESTAMP('1970-01-01'))
+    FROM {{ this }}
+)
+{% endif %}

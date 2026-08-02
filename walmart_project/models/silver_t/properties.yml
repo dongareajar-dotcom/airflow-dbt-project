@@ -1,0 +1,21 @@
+version: 2
+
+models:
+  - name: products_t
+    columns:
+      - name: product_id
+        data_tests:
+          - not_null
+          - unique
+
+    data_tests:
+      - dbt_utils.expression_is_true:
+          arguments:
+            expression: "price > 0"
+
+  - name: orders_t
+    columns:
+      - name: order_id
+        data_tests:
+          - not_null
+          - unique
